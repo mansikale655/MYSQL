@@ -24,6 +24,19 @@ select*from test_tbl;
  alter table test_tbl 
  modify Student_id int ;
  
+ insert into test_tbl(Student_id,Full_name,Age,Email,Degree)
+values(004,"aditya birajdar",23,"adi980@gmail.com","BCA");
+
+alter table test_tbl
+rename column Degree to Bachelor_Degree;
+ 
+ select * from test_tbl;
+ 
+ alter table test_tbl
+ rename to Practice_tbl;
+ 
+ select * from Practice_tbl;
+ 
  
  
  

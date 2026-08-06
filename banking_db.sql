@@ -1,14 +1,7 @@
 show databases;
+create database banking_db;
 use banking_db;
-CREATE TABLE Customers
-(
-    CustomerID INT,
-    FirstName VARCHAR(50),
-    LastName VARCHAR(50),
-    Email VARCHAR(100),
-    Phone VARCHAR(15)
-);
-drop table Customers;
+
 CREATE TABLE Customers (
     CustomerID INT PRIMARY KEY,
     FirstName VARCHAR(50),
@@ -17,19 +10,16 @@ CREATE TABLE Customers (
     Phone VARCHAR(15),
     AccountCreationDate DATE
 );
-select*from Customers;
-
-use banking_db;
+ALTER TABLE Customers
+ADD CONSTRAINT uq_Email UNIQUE (Email);
 
 CREATE TABLE Accounts (
     AccountID INT,
     AccountType VARCHAR(20),
     Balance DECIMAL(10,2)
 );
-
-select*from Accounts;
-
-select AccountID,Balance from Accounts;
+ALTER TABLE Accounts
+ADD CONSTRAINT account_pk primary key (AccountID);
 
 CREATE TABLE Transactions (
     TransactionID INT,
@@ -38,14 +28,15 @@ CREATE TABLE Transactions (
     TransactionType VARCHAR(20)
 );
 
-select*from Transactions;
-
 CREATE TABLE Branches (
     BranchID INT,
     BranchName VARCHAR(100),
     BranchAddress VARCHAR(200),
     BranchPhone VARCHAR(15)
 );
+
+ALTER TABLE Branches
+ADD CONSTRAINT Branchid_pk primary key (BranchID);
 
 CREATE TABLE AccountBranches ( 
 		AssignmentDate DATE
@@ -58,22 +49,71 @@ CREATE TABLE Loans (
     StartDate DATE,
     EndDate DATE
 );
+ALTER TABLE Loans
+ADD CONSTRAINT Loanid_pk primary key (LoanID);
 
-select*from Customers;
+-- alter statement
+-- add column to customer table
+ALTER TABLE Customers
+ADD DateOfBirth DATE;
 
- alter table Customers
- add column DateofBirth Date;
- 
- select * from Customers;
- 
+-- modify the phone column in customer table
 ALTER TABLE Customers
 MODIFY Phone VARCHAR(20);
 
+-- add constraint to balance column in accounts table
 ALTER TABLE Accounts
 ADD CONSTRAINT chk_MinBalance
 CHECK (Balance >= 1000);
 
-select * from Accounts;
+-- foreign key
+ALTER TABLE Accounts
+ADD CustomerID INT;
+
+ALTER TABLE Accounts
+ADD CONSTRAINT FK_Accounts_Customers
+FOREIGN KEY (CustomerID)
+REFERENCES Customers(CustomerID);
+
+ALTER TABLE Accounts
+ADD BranchID INT;
+
+ALTER TABLE Accounts
+ADD CONSTRAINT FK_Accounts_branchid
+FOREIGN KEY (BranchID)
+REFERENCES Branches(BranchID);
+
+ALTER TABLE Transactions
+ADD AccountID INT;
+
+ALTER TABLE Transactions
+ADD CONSTRAINT FK_Transactions_AccountId
+FOREIGN KEY (AccountID)
+REFERENCES Accounts(AccountID);
+
+ALTER TABLE Loans
+ADD  CustomerID INT;
+
+ALTER TABLE Loans
+ADD CONSTRAINT FK_loans_CustomertId
+FOREIGN KEY (CustomerID)
+REFERENCES Customers(CustomerID);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  
 
 
