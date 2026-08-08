@@ -135,8 +135,76 @@ DELETE FROM Accounts
 WHERE AccountID = 202;
 
 SELECT * FROM Accounts;
+INSERT INTO Customers (CustomerID, FirstName, LastName, Email, Phone, AccountCreationDate)
+VALUES
+(103, 'Priya', 'Patil', 'priya@gmail.com', '9988776655', '2000-09-20'),
+(104, 'Amit', 'Patel', 'amit.patel@gmail.com', '9876500001', '1995-06-18'),
+(105, 'Sneha', 'Joshi', 'sneha.joshi@gmail.com', '9876500002', '1997-09-12'),
+(106, 'Rohan', 'Kulkarni', 'rohan.k@gmail.com', '9876500003', '1993-11-25');
 
+INSERT INTO Accounts (AccountID, AccountType, Balance)
+VALUES
+(203, 'Savings', 35000.00),
+(205, 'Savings', 45000.00);
 
+INSERT INTO Transactions (TransactionID, TransactionDate, Amount, TransactionType)
+VALUES
+(301, '2025-05-10', 5000.00, 'Deposit'),
+(303, '2025-05-12', 10000.00, 'Deposit'),
+(305, '2025-05-14', 7000.00, 'Deposit');
+
+SELECT * FROM Customers;
+
+SELECT FirstName, LastName, Email, Phone
+FROM Customers;
+
+SELECT *
+FROM Accounts
+WHERE AccountType = 'Savings';
+
+SELECT *
+FROM Accounts
+WHERE Balance > 25000;
+
+SELECT *
+FROM Transactions
+WHERE Amount BETWEEN 5000 AND 20000;
+
+SELECT *
+FROM Customers
+WHERE CustomerID IN (101,102,103);
+
+SELECT *
+FROM Customers
+WHERE FirstName LIKE 'R%';
+
+SELECT *
+FROM Customers
+ORDER BY FirstName ASC;
+
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC;
+
+SELECT DISTINCT AccountType
+FROM Accounts;
+
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC
+LIMIT 3;
+
+SELECT *
+FROM Transactions
+LIMIT 5 OFFSET 2;
+
+SELECT *
+FROM Customers
+WHERE Phone IS NULL;
+
+SELECT *
+FROM Customers
+WHERE Email IS NOT NULL;
 
 
 
